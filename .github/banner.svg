@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img">
+<title>precision: Prima la fonte, poi l’affermazione.</title>
+<rect width="1280" height="340" rx="18" fill="#14171f"/>
+<rect x="800" y="40" width="432" height="260" rx="14" fill="#1c212c" stroke="#323a4a" stroke-width="2" />
+<text x="64" y="92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#f2b84b" text-anchor="start">Skill per Claude Code</text>
+<text x="62" y="168" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="60" font-weight="700" fill="#f2f0ea" text-anchor="start">precision</text>
+<text x="64" y="222" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400" fill="#a3abba" text-anchor="start">Prima la fonte,</text>
+<text x="64" y="258" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="400" fill="#a3abba" text-anchor="start">poi l’affermazione.</text>
+<text x="828" y="92" font-family="Consolas, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="23" font-weight="700" fill="#f2f0ea" text-anchor="start">timeout = 30 s</text>
+<path d="M836 106 v26 h22" fill="none" stroke="#f2b84b" stroke-width="2" />
+<text x="868" y="138" font-family="Consolas, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="18" font-weight="400" fill="#f2b84b" text-anchor="start">config/settings.py:41</text>
+<path d="M828 170 H1204" fill="none" stroke="#323a4a" stroke-width="2" />
+<text x="828" y="212" font-family="Consolas, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="23" font-weight="700" fill="#f2f0ea" text-anchor="start">in produzione?</text>
+<rect x="828" y="232" width="188" height="38" rx="19" fill="none" stroke="#f2b84b" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="922" y="257" font-family="Consolas, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="400" fill="#f2b84b" text-anchor="middle">DA CONFERMARE</text>
+</svg>
