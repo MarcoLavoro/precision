@@ -22,7 +22,7 @@ The skill puts one question in front of every claim that matters:
 | "Fixed, it works now." | "Fixed. I haven't run it: there is no test database here." |
 | "The code is well written." | "23 endpoints use `get_db()`. That it's well written is my opinion." |
 
-*Examples written to show the format, not taken from a real session. The skill's own tag is in Italian: `DA CONFERMARE`.*
+*Examples written to show the format, not taken from a real session.*
 
 ## The seven principles
 
@@ -55,7 +55,7 @@ Then open a new Claude Code session. To have it in one project only, use `.claud
 To update it: `git -C "$HOME/.claude/skills/precision" pull`. The folder must keep the name `precision`.
 
 > [!NOTE]
-> The skill's own texts are in Italian. The `/precision` command works whatever language you write in; the English phrases below have not been tested.
+> The skill's instructions are in English; Claude answers in the language you write in. The phrases below have not been tested in a real session.
 
 ## How to use it
 
