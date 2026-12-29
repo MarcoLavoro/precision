@@ -1,97 +1,100 @@
-<p align="center"><img src=".github/banner.svg" alt="precision: Una fonte per ogni dato, niente «funziona» senza averlo eseguito" width="100%"></p>
+<p align="center"><img src=".github/banner.svg" alt="precision: A source for every fact, no "it works" without running it" width="100%"></p>
+
+<p align="right"><b>English</b> · <a href="README.it.md">Italiano</a></p>
 
 # precision
 
-**Claude smette di dare per certo quello che non ha controllato.** Numeri, versioni, nomi di campi, percorsi, «i test passano»: prima la fonte, poi l'affermazione. Se la fonte manca, lo dice.
+**Claude stops stating things it hasn't checked.** Numbers, versions, field names, paths, "the tests pass": first the source, then the claim. If there is no source, it says so.
 
-> **In English:** an anti-hallucination skill for Claude Code. Every critical number, version, API or "it works" needs a cited source or an executed command, otherwise it is tagged as unconfirmed. The skill is written in Italian.
+## Why
 
-## Perché
+A made-up fact, said with confidence, is worse than an "I don't know": it ends up in the code, then in the decisions built on that code, and nobody notices.
 
-Un dato inventato, detto con sicurezza, è peggio di un «non lo so»: finisce nel codice, poi nelle decisioni prese sopra quel codice, e nessuno se ne accorge.
+The skill puts one question in front of every claim that matters:
 
-La skill mette una domanda davanti a ogni affermazione che conta:
+> "Is this true in the reality of **this** project, and **how** do I know?"
 
-> «Questo è vero nella realtà di **questo** progetto, e da **dove** lo so?»
+## The difference
 
-## La differenza
-
-| Senza | Con `precision` |
+| Without | With `precision` |
 |---|---|
-| «Il timeout è 30 secondi.» | «Il timeout è 30 s, da `config/settings.py:41`, letto ora. In produzione può cambiarlo `REQUEST_TIMEOUT`: DA CONFERMARE.» |
-| «Ho corretto, ora funziona.» | «Ho corretto. Non l'ho eseguito: qui manca il database di test.» |
-| «Il codice è ben fatto.» | «23 endpoint usano `get_db()`. Che sia ben fatto è un mio giudizio.» |
+| "The timeout is 30 seconds." | "The timeout is 30 s, from `config/settings.py:41`, read just now. In production `REQUEST_TIMEOUT` may override it: TO BE CONFIRMED." |
+| "Fixed, it works now." | "Fixed. I haven't run it: there is no test database here." |
+| "The code is well written." | "23 endpoints use `get_db()`. That it's well written is my opinion." |
 
-*Esempi scritti per mostrare il formato, non presi da una sessione reale.*
+*Examples written to show the format, not taken from a real session. The skill's own tag is in Italian: `DA CONFERMARE`.*
 
-## I sette principi
+## The seven principles
 
-1. **Fonte prima del numero.** Se si può controllare eseguendo, si esegue.
-2. **Non andare oltre quello che si è visto.** Un esempio non è una regola.
-3. **L'esito non è un ricordo.** «Funziona» solo dopo averlo eseguito.
-4. **Un fatto non è un giudizio.** Le opinioni si dichiarano.
-5. **Niente mescolanze.** I dati di un altro progetto restano là.
-6. **Modelli AI.** Nomi, prezzi e limiti cambiano spesso: si guarda la documentazione, non la memoria.
-7. **Prima osservare, poi modificare.** Se un difetto si vede solo in esecuzione, prima si fotografa lo stato, senza cambiare nulla.
+1. **Source before number.** If running something can settle it, run it.
+2. **Don't go beyond what you saw.** One example is not a rule.
+3. **A result is not a memory.** "It works" only after running it.
+4. **A fact is not a judgement.** Opinions are labelled as such.
+5. **No mixing.** Data from another project stays there.
+6. **AI models.** Names, prices and limits change often: check the documentation, not memory.
+7. **Observe first, then change.** If a defect only shows at run time, capture the state before touching anything.
 
 ```mermaid
 flowchart LR
-    A[Dato critico] --> B{C'è una fonte?}
-    B -- sì --> C[Lo dico e la cito]
-    B -- posso eseguire --> D[Eseguo e riporto l'esito]
-    B -- no --> E[DA CONFERMARE]
+    A[Critical fact] --> B{Is there a source?}
+    B -- yes --> C[State it and cite it]
+    B -- I can run it --> D[Run it and report the result]
+    B -- no --> E[TO BE CONFIRMED]
 ```
 
-## Installazione
+## Installation
 
-I comandi sono gli stessi su Windows (PowerShell), macOS e Linux:
+The commands are the same on Windows (PowerShell), macOS and Linux:
 
 ```bash
 git clone https://github.com/MarcoLavoro/precision "$HOME/.claude/skills/precision"
 ```
 
-Poi apri una sessione nuova di Claude Code. Per averla in un solo progetto, usa `.claude/skills/` dentro il progetto al posto di `$HOME/.claude/skills/`.
+Then open a new Claude Code session. To have it in one project only, use `.claude/skills/` inside the project instead of `$HOME/.claude/skills/`.
 
-Per aggiornarla: `git -C "$HOME/.claude/skills/precision" pull`. Il nome della cartella deve restare `precision`.
+To update it: `git -C "$HOME/.claude/skills/precision" pull`. The folder must keep the name `precision`.
 
-## Come si usa
+> [!NOTE]
+> The skill's own texts are in Italian. The `/precision` command works whatever language you write in; the English phrases below have not been tested.
 
-Scrivi `/precision`, oppure una frase come:
+## How to use it
 
-- «sei sicuro?»
-- «da dove viene questo dato?»
-- «non inventare»
+Type `/precision`, or something like:
 
-Vale per i dati su cui si costruirà qualcosa. Non serve per scrivere testi creativi o raccogliere idee, e lì non deve partire.
+- "are you sure?"
+- "where does this number come from?"
+- "don't make things up"
 
-Per averla sempre attiva in un progetto, chiedilo: Claude propone tre righe da aggiungere al `CLAUDE.md`.
+It's for facts that something will be built on. Creative writing and brainstorming don't need it, and it shouldn't kick in there.
 
-## Cosa c'è dentro
+To keep it always on in a project, ask: Claude suggests three lines to add to `CLAUDE.md`.
 
-| File | A cosa serve |
+## What's inside
+
+| File | What it's for |
 |---|---|
-| [`SKILL.md`](SKILL.md) | La domanda, i sette principi e il formato |
-| [`references/anti-hallucination-playbook.md`](references/anti-hallucination-playbook.md) | Come verificare codice, dipendenze, API, numeri ed esiti |
-| [`references/claude-md-rule.md`](references/claude-md-rule.md) | Le tre righe per averla sempre attiva |
+| [`SKILL.md`](SKILL.md) | The question, the seven principles and the format |
+| [`references/anti-hallucination-playbook.md`](references/anti-hallucination-playbook.md) | How to verify code, dependencies, APIs, numbers and results |
+| [`references/claude-md-rule.md`](references/claude-md-rule.md) | The three lines that keep it always on |
 
-## Requisiti e limiti
+## Requirements and limits
 
-- Nessuna dipendenza: sono solo istruzioni.
-- Riduce le invenzioni, non le azzera. Resta un'istruzione che il modello segue, non un blocco automatico: sui dati importanti controlla la fonte citata.
+- No dependencies: it's only instructions.
+- It reduces made-up facts, it doesn't eliminate them. It is still an instruction the model follows, not an automatic block: for important data, check the cited source.
 
-## Le altre skill
+## The other skills
 
-| Skill | Cosa fa |
+| Skill | What it does |
 |---|---|
-| [`cleanup-discipline`](https://github.com/MarcoLavoro/cleanup-discipline) | Pulizia di fine lavoro e controllo dei segreti nei commit |
-| [`project-mapper`](https://github.com/MarcoLavoro/project-mapper) | Usa e aggiorna la mappa di un progetto |
-| [`project-mapper-setup`](https://github.com/MarcoLavoro/project-mapper-setup) | Crea la mappa di un progetto |
-| [`unity-project-mapper`](https://github.com/MarcoLavoro/unity-project-mapper) | Usa e aggiorna la mappa di un progetto Unity |
-| [`unity-project-mapper-setup`](https://github.com/MarcoLavoro/unity-project-mapper-setup) | Crea la mappa di un progetto Unity |
-| [`doc-distiller`](https://github.com/MarcoLavoro/doc-distiller) | Da PDF, Word, Excel e immagini a specifiche con le fonti |
-| [`workflow-audit`](https://github.com/MarcoLavoro/workflow-audit) | Misura dove finiscono i token nelle sessioni |
-| [`workflow-principles`](https://github.com/MarcoLavoro/workflow-principles) | Dodici regole per impostare il lavoro |
+| [`cleanup-discipline`](https://github.com/MarcoLavoro/cleanup-discipline) | End-of-task cleanup and a secret check on commits |
+| [`project-mapper`](https://github.com/MarcoLavoro/project-mapper) | Uses and updates the map of a project |
+| [`project-mapper-setup`](https://github.com/MarcoLavoro/project-mapper-setup) | Creates the map of a project |
+| [`unity-project-mapper`](https://github.com/MarcoLavoro/unity-project-mapper) | Uses and updates the map of a Unity project |
+| [`unity-project-mapper-setup`](https://github.com/MarcoLavoro/unity-project-mapper-setup) | Creates the map of a Unity project |
+| [`doc-distiller`](https://github.com/MarcoLavoro/doc-distiller) | From PDF, Word, Excel and images to specs with their sources |
+| [`workflow-audit`](https://github.com/MarcoLavoro/workflow-audit) | Measures where the tokens go in your sessions |
+| [`workflow-principles`](https://github.com/MarcoLavoro/workflow-principles) | Twelve rules for setting up your work |
 
-## Licenza
+## License
 
-Copyright (c) 2026 MarcoLavoro. [PolyForm Strict 1.0.0](LICENSE.md): puoi usare la skill per scopi non commerciali. Non puoi ridistribuirla, modificarla né crearne opere derivate.
+Copyright (c) 2026 MarcoLavoro. [PolyForm Strict 1.0.0](LICENSE.md): you may use the skill for noncommercial purposes. You may not redistribute it, modify it or create derivative works.
