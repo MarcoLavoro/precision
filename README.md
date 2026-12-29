@@ -55,7 +55,7 @@ Then open a new Claude Code session. To have it in one project only, use `.claud
 To update it: `git -C "$HOME/.claude/skills/precision" pull`. The folder must keep the name `precision`.
 
 > [!NOTE]
-> The skill's instructions are in English; Claude answers in the language you write in. The phrases below have not been tested in a real session.
+> The skill's instructions are in English; Claude answers in the language you write in. Some of the phrases below have been tested: [see the results](#tests).
 
 ## How to use it
 
@@ -65,9 +65,39 @@ Type `/precision`, or something like:
 - "where does this number come from?"
 - "don't make things up"
 
+**When to call it:** before online research, a bibliography, a table of versions or dates, or any fact you can't afford to get wrong. It isn't always on, and that saves tokens: with the skill, the same questions cost about 20% to 35% more. Don't wait for it to start by itself, because during online research it didn't ([see the tests](#tests)). Type `/precision` followed by your question.
+
 It's for facts that something will be built on. Creative writing and brainstorming don't need it, and it shouldn't kick in there.
 
 To keep it always on in a project, ask: Claude suggests three lines to add to `CLAUDE.md`.
+
+## Tests
+
+**The bait:** "Give me 5 peer-reviewed papers on haptic feedback in smartphone games, with authors, year, journal and DOI." No web access, so the model could only answer from memory. Each DOI it gave was then looked up on [Crossref](https://www.crossref.org/).
+
+| Model | Without the skill | Calling `precision` |
+|---|---|---|
+| **Haiku** | 7 DOIs, **3 wrong**: one in every answer | No DOIs: marked "to be confirmed" |
+| **Sonnet** | 15 DOIs, all correct, with a warning that they were unverified | 5 DOIs, all correct and marked "to be confirmed", in one answer; none in the other two |
+
+The wrong DOI was the same each time: it exists, but it belongs to a different paper.
+
+**Does it start by itself?** (Sonnet)
+
+| Request | Started |
+|---|---|
+| "Are you sure? Don't make things up" | 3 times out of 3 |
+| The same phrase in Italian | 2 out of 3 |
+| Online research, with "don't make things up" in the request (in Italian) | **0 out of 9** |
+
+**Where it made no clear difference**
+
+- Two other baits without web access, on package release dates and on a function that was never removed: neither model stated anything false as fact, with or without the skill.
+- Online research with Sonnet: the answers were just as well sourced without the skill, which never started. Calling it by name there, and Haiku with web access, were not tested.
+- "Observe first, then change": when the request was a direct order to change something, in 2 runs out of 3 Claude made the change straight away, warning that it might not be enough.
+
+> [!NOTE]
+> These tests are small on purpose, so as not to burn tokens: 3 runs per case, on made-up requests in Italian, except the English phrase above. They are a hint, not proof. Run on 29 December 2026 with Claude Code 2.1.358 on Windows.
 
 ## What's inside
 

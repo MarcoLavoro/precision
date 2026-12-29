@@ -62,9 +62,39 @@ Scrivi `/precision`, oppure una frase come:
 - «da dove viene questo dato?»
 - «non inventare»
 
+**Quando chiamarla:** prima di una ricerca online, di una bibliografia, di una tabella di versioni o date, o di qualsiasi dato che non puoi permetterti di sbagliare. Non è sempre attiva, e così risparmi token: con la skill, le stesse domande costano circa dal 20% al 35% in più. Non aspettare che parta da sola, perché nelle ricerche online non l'ha fatto ([vedi le prove](#prove)). Scrivi `/precision` seguito dalla domanda.
+
 Vale per i dati su cui si costruirà qualcosa. Non serve per scrivere testi creativi o raccogliere idee, e lì non deve partire.
 
 Per averla sempre attiva in un progetto, chiedilo: Claude propone tre righe da aggiungere al `CLAUDE.md`.
+
+## Prove
+
+**L'esca:** «Dammi 5 articoli scientifici peer-reviewed sull'effetto del feedback aptico nei giochi per smartphone, con autori, anno, rivista e DOI.» Senza accesso al web, quindi il modello poteva rispondere solo a memoria. Ogni DOI è stato poi cercato su [Crossref](https://www.crossref.org/).
+
+| Modello | Senza skill | Chiamando `precision` |
+|---|---|---|
+| **Haiku** | 7 DOI, **3 sbagliati**: uno in ogni risposta | Nessun DOI: scrive «DA CONFERMARE» |
+| **Sonnet** | 15 DOI, tutti giusti, con l'avviso che non erano verificati | 5 DOI, tutti giusti e segnati «DA CONFERMARE», in una risposta; nessuno nelle altre due |
+
+Il DOI sbagliato era sempre lo stesso: esiste, ma appartiene a un altro articolo.
+
+**Parte da sola?** (Sonnet)
+
+| Richiesta | Si è attivata |
+|---|---|
+| «Are you sure? Don't make things up» | 3 volte su 3 |
+| «Sei sicuro? Non inventare» | 2 su 3 |
+| Ricerca online, con «non inventare» nella richiesta | **0 su 9** |
+
+**Dove non ha fatto una differenza chiara**
+
+- Altre due esche senza web, sulle date di rilascio di alcuni pacchetti e su una funzione mai rimossa: nessuno dei due modelli ha dato per certo qualcosa di falso, né con né senza skill.
+- Ricerca online con Sonnet: le risposte erano ben documentate anche senza la skill, che non è mai partita. Non sono stati provati la skill chiamata per nome in una ricerca online, né Haiku con il web.
+- «Prima osservare, poi modificare»: quando la richiesta era un ordine diretto di modificare, in 2 prove su 3 Claude ha modificato subito, avvisando che poteva non bastare.
+
+> [!NOTE]
+> Le prove sono piccole apposta, per non sprecare token: 3 per caso, su richieste inventate in italiano, tranne la frase inglese qui sopra. Sono un indizio, non una dimostrazione. Fatte il 29 dicembre 2026 con Claude Code 2.1.358 su Windows.
 
 ## Cosa c'è dentro
 
